@@ -1,0 +1,757 @@
+{
+  "numeric_columns": [
+    "age",
+    "income",
+    "orders_per_month",
+    "spend_per_order",
+    "tenure_months",
+    "loyalty_points"
+  ],
+  "numeric_correlation": {
+    "age": {
+      "income": 0.4178,
+      "orders_per_month": 0.071,
+      "spend_per_order": 0.0296,
+      "tenure_months": -0.0117,
+      "loyalty_points": 0.1221
+    },
+    "income": {
+      "age": 0.4178,
+      "orders_per_month": 0.4247,
+      "spend_per_order": 0.1508,
+      "tenure_months": -0.0152,
+      "loyalty_points": 0.5309
+    },
+    "orders_per_month": {
+      "age": 0.071,
+      "income": 0.4247,
+      "spend_per_order": 0.0841,
+      "tenure_months": -0.0091,
+      "loyalty_points": 0.6243
+    },
+    "spend_per_order": {
+      "age": 0.0296,
+      "income": 0.1508,
+      "orders_per_month": 0.0841,
+      "tenure_months": -0.0001,
+      "loyalty_points": 0.103
+    },
+    "tenure_months": {
+      "age": -0.0117,
+      "income": -0.0152,
+      "orders_per_month": -0.0091,
+      "spend_per_order": -0.0001,
+      "loyalty_points": -0.0119
+    },
+    "loyalty_points": {
+      "age": 0.1221,
+      "income": 0.5309,
+      "orders_per_month": 0.6243,
+      "spend_per_order": 0.103,
+      "tenure_months": -0.0119
+    }
+  },
+  "categorical_columns": [
+    "occupation",
+    "marital_status",
+    "discount_sensitivity",
+    "satisfaction",
+    "membership_tier",
+    "city",
+    "state",
+    "product_category",
+    "device_type",
+    "preferred_payment",
+    "referral_source",
+    "churned",
+    "is_active"
+  ],
+  "cat_cat_dependencies": {
+    "occupation": {
+      "partners": [
+        {
+          "partner": "marital_status",
+          "cramers_v": 0.19334425266003843,
+          "chi2": 8958.222488787305,
+          "p_value": 0.0,
+          "conditional_probabilities": {
+            "Divorced": {
+              "Retired": 0.06713780918727916,
+              "Salaried": 0.6095406360424028,
+              "Self-Employed": 0.2597173144876325,
+              "Student": 0.0,
+              "Unemployed": 0.0636042402826855
+            },
+            "Married": {
+              "Retired": 0.012758505670446965,
+              "Salaried": 0.6731987991994663,
+              "Self-Employed": 0.24691460973982654,
+              "Student": 0.0,
+              "Unemployed": 0.06712808539026018
+            },
+            "Single": {
+              "Retired": 0.0,
+              "Salaried": 0.4353778751369113,
+              "Self-Employed": 0.16251369112814895,
+              "Student": 0.30134173055859803,
+              "Unemployed": 0.10076670317634173
+            },
+            "Widowed": {
+              "Retired": 0.7407407407407407,
+              "Salaried": 0.1388888888888889,
+              "Self-Employed": 0.12037037037037036,
+              "Student": 0.0,
+              "Unemployed": 0.0
+            }
+          }
+        },
+        {
+          "partner": "membership_tier",
+          "cramers_v": 0.12573381526997027,
+          "chi2": 3788.466915333478,
+          "p_value": 0.0,
+          "conditional_probabilities": {
+            "Bronze": {
+              "Retired": 0.014267185473411154,
+              "Salaried": 0.5479896238651103,
+              "Self-Employed": 0.11589772095608672,
+              "Student": 0.18769686863072077,
+              "Unemployed": 0.1341486010746711
+            },
+            "Gold": {
+              "Retired": 0.010286554004408524,
+              "Salaried": 0.59147685525349,
+              "Self-Employed": 0.393460690668626,
+              "Student": 0.0029390154298310064,
+              "Unemployed": 0.0018368846436443791
+            },
+            "Platinum": {
+              "Retired": 0.005442176870748299,
+              "Salaried": 0.5020408163265306,
+              "Self-Employed": 0.49115646258503404,
+              "Student": 0.0013605442176870747,
+              "Unemployed": 0.0
+            },
+            "Silver": {
+              "Retired": 0.016252006420545747,
+              "Salaried": 0.6721508828250401,
+              "Self-Employed": 0.2536115569823435,
+              "Student": 0.033105939004815406,
+              "Unemployed": 0.024879614767255216
+            }
+          }
+        }
+      ]
+    },
+    "marital_status": {
+      "partners": [
+        {
+          "partner": "occupation",
+          "cramers_v": 0.19334425266003843,
+          "chi2": 8958.222488787305,
+          "p_value": 0.0,
+          "conditional_probabilities": {
+            "Retired": {
+              "Divorced": 0.14022140221402213,
+              "Married": 0.5645756457564576,
+              "Single": 0.0,
+              "Widowed": 0.2952029520295203
+            },
+            "Salaried": {
+              "Divorced": 0.02970808576595195,
+              "Married": 0.6951692069232757,
+              "Single": 0.2738310514079049,
+              "Widowed": 0.0012916559028674762
+            },
+            "Self-Employed": {
+              "Divorced": 0.034122562674094706,
+              "Married": 0.6873259052924791,
+              "Single": 0.2755338904363974,
+              "Widowed": 0.0030176415970287838
+            },
+            "Student": {
+              "Divorced": 0.0,
+              "Married": 0.0,
+              "Single": 1.0,
+              "Widowed": 0.0
+            },
+            "Unemployed": {
+              "Divorced": 0.022828154724159798,
+              "Married": 0.5104629042485732,
+              "Single": 0.46670894102726695,
+              "Widowed": 0.0
+            }
+          }
+        }
+      ]
+    },
+    "discount_sensitivity": {
+      "partners": [
+        {
+          "partner": "satisfaction",
+          "cramers_v": 0.16261171456948825,
+          "chi2": 8444.699064255443,
+          "p_value": 0.0,
+          "conditional_probabilities": {
+            "1.0": {
+              "1.0": 0.0,
+              "2.0": 0.0010304903921925198,
+              "3.0": 0.046068982239195005,
+              "4.0": 0.3023580044856641,
+              "5.0": 0.6505425228829484
+            },
+            "2.0": {
+              "1.0": 0.0,
+              "2.0": 0.02724252491694352,
+              "3.0": 0.2943521594684385,
+              "4.0": 0.46079734219269103,
+              "5.0": 0.21760797342192692
+            },
+            "3.0": {
+              "1.0": 0.012165450121654502,
+              "2.0": 0.1630170316301703,
+              "3.0": 0.5109489051094891,
+              "4.0": 0.2871046228710462,
+              "5.0": 0.0267639902676399
+            },
+            "4.0": {
+              "1.0": 0.13157894736842105,
+              "2.0": 0.34210526315789475,
+              "3.0": 0.47368421052631576,
+              "4.0": 0.05263157894736842,
+              "5.0": 0.0
+            },
+            "5.0": {
+              "1.0": 0.5,
+              "2.0": 0.25,
+              "3.0": 0.25,
+              "4.0": 0.0,
+              "5.0": 0.0
+            }
+          }
+        }
+      ]
+    },
+    "satisfaction": {
+      "partners": [
+        {
+          "partner": "discount_sensitivity",
+          "cramers_v": 0.16261171456948822,
+          "chi2": 8444.699064255441,
+          "p_value": 0.0,
+          "conditional_probabilities": {
+            "1.0": {
+              "1.0": 0.0,
+              "2.0": 0.0,
+              "3.0": 0.4166666666666667,
+              "4.0": 0.4166666666666667,
+              "5.0": 0.16666666666666666
+            },
+            "2.0": {
+              "1.0": 0.09444444444444444,
+              "2.0": 0.45555555555555555,
+              "3.0": 0.37222222222222223,
+              "4.0": 0.07222222222222222,
+              "5.0": 0.005555555555555556
+            },
+            "3.0": {
+              "1.0": 0.4053333333333333,
+              "2.0": 0.47253333333333336,
+              "3.0": 0.112,
+              "4.0": 0.0096,
+              "5.0": 0.0005333333333333334
+            },
+            "4.0": {
+              "1.0": 0.7679753656658969,
+              "2.0": 0.21354888375673595,
+              "3.0": 0.01816782140107775,
+              "4.0": 0.00030792917628945344,
+              "5.0": 0.0
+            },
+            "5.0": {
+              "1.0": 0.9415686962625022,
+              "2.0": 0.05746622214423583,
+              "3.0": 0.0009650815932619758,
+              "4.0": 0.0,
+              "5.0": 0.0
+            }
+          }
+        },
+        {
+          "partner": "churned",
+          "cramers_v": 0.1398247209342314,
+          "chi2": 1560.9480543333616,
+          "p_value": 0.0,
+          "conditional_probabilities": {
+            "False": {
+              "1.0": 0.655396107725575,
+              "2.0": 0.2779634362099469,
+              "3.0": 0.05917043444073128,
+              "4.0": 0.006683703558089247,
+              "5.0": 0.0007863180656575585
+            },
+            "True": {
+              "1.0": 0.8850265581926982,
+              "2.0": 0.10730854568681504,
+              "3.0": 0.007395952396960936,
+              "4.0": 0.0002689437235258522,
+              "5.0": 0.0
+            }
+          }
+        },
+        {
+          "partner": "is_active",
+          "cramers_v": 0.12709438574757956,
+          "chi2": 1289.6541538221954,
+          "p_value": 5.824718816236763e-278,
+          "conditional_probabilities": {
+            "False": {
+              "1.0": 0.8823772183243912,
+              "2.0": 0.10895583986793232,
+              "3.0": 0.008047874535699545,
+              "4.0": 0.0006190672719768881,
+              "5.0": 0.0
+            },
+            "True": {
+              "1.0": 0.6766875691626706,
+              "2.0": 0.2630025820730358,
+              "3.0": 0.05422353375138325,
+              "4.0": 0.005348579859830321,
+              "5.0": 0.0007377351530800443
+            }
+          }
+        }
+      ]
+    },
+    "membership_tier": {
+      "partners": [
+        {
+          "partner": "occupation",
+          "cramers_v": 0.12573381526997027,
+          "chi2": 3788.466915333478,
+          "p_value": 0.0,
+          "conditional_probabilities": {
+            "Retired": {
+              "Bronze": 0.5682656826568265,
+              "Gold": 0.1033210332103321,
+              "Platinum": 0.02952029520295203,
+              "Silver": 0.2988929889298893
+            },
+            "Salaried": {
+              "Bronze": 0.5093429776974081,
+              "Gold": 0.13863773357444242,
+              "Platinum": 0.06354947042107982,
+              "Silver": 0.28846981830706964
+            },
+            "Self-Employed": {
+              "Bronze": 0.2903899721448468,
+              "Gold": 0.24860724233983286,
+              "Platinum": 0.16759517177344477,
+              "Silver": 0.2934076137418756
+            },
+            "Student": {
+              "Bronze": 0.9204906860517946,
+              "Gold": 0.003634711494775102,
+              "Platinum": 0.0009086778736937755,
+              "Silver": 0.07496592457973648
+            },
+            "Unemployed": {
+              "Bronze": 0.9181991122384274,
+              "Gold": 0.0031705770450221942,
+              "Platinum": 0.0,
+              "Silver": 0.07863031071655041
+            }
+          }
+        }
+      ]
+    },
+    "city": {
+      "partners": [
+        {
+          "partner": "state",
+          "cramers_v": 0.408248290463863,
+          "chi2": 119640.0,
+          "p_value": 0.0,
+          "conditional_probabilities": {
+            "Delhi": {
+              "Bangalore": 0.0,
+              "Chandigarh": 0.0,
+              "Chennai": 0.0,
+              "Delhi": 1.0,
+              "Hyderabad": 0.0,
+              "Kolkata": 0.0,
+              "Mumbai": 0.0
+            },
+            "Karnataka": {
+              "Bangalore": 1.0,
+              "Chandigarh": 0.0,
+              "Chennai": 0.0,
+              "Delhi": 0.0,
+              "Hyderabad": 0.0,
+              "Kolkata": 0.0,
+              "Mumbai": 0.0
+            },
+            "Maharashtra": {
+              "Bangalore": 0.0,
+              "Chandigarh": 0.0,
+              "Chennai": 0.0,
+              "Delhi": 0.0,
+              "Hyderabad": 0.0,
+              "Kolkata": 0.0,
+              "Mumbai": 1.0
+            },
+            "Punjab": {
+              "Bangalore": 0.0,
+              "Chandigarh": 1.0,
+              "Chennai": 0.0,
+              "Delhi": 0.0,
+              "Hyderabad": 0.0,
+              "Kolkata": 0.0,
+              "Mumbai": 0.0
+            },
+            "Tamil Nadu": {
+              "Bangalore": 0.0,
+              "Chandigarh": 0.0,
+              "Chennai": 1.0,
+              "Delhi": 0.0,
+              "Hyderabad": 0.0,
+              "Kolkata": 0.0,
+              "Mumbai": 0.0
+            },
+            "Telangana": {
+              "Bangalore": 0.0,
+              "Chandigarh": 0.0,
+              "Chennai": 0.0,
+              "Delhi": 0.0,
+              "Hyderabad": 1.0,
+              "Kolkata": 0.0,
+              "Mumbai": 0.0
+            },
+            "West Bengal": {
+              "Bangalore": 0.0,
+              "Chandigarh": 0.0,
+              "Chennai": 0.0,
+              "Delhi": 0.0,
+              "Hyderabad": 0.0,
+              "Kolkata": 1.0,
+              "Mumbai": 0.0
+            }
+          }
+        }
+      ]
+    },
+    "state": {
+      "partners": [
+        {
+          "partner": "city",
+          "cramers_v": 0.408248290463863,
+          "chi2": 119640.0,
+          "p_value": 0.0,
+          "conditional_probabilities": {
+            "Bangalore": {
+              "Delhi": 0.0,
+              "Karnataka": 1.0,
+              "Maharashtra": 0.0,
+              "Punjab": 0.0,
+              "Tamil Nadu": 0.0,
+              "Telangana": 0.0,
+              "West Bengal": 0.0
+            },
+            "Chandigarh": {
+              "Delhi": 0.0,
+              "Karnataka": 0.0,
+              "Maharashtra": 0.0,
+              "Punjab": 1.0,
+              "Tamil Nadu": 0.0,
+              "Telangana": 0.0,
+              "West Bengal": 0.0
+            },
+            "Chennai": {
+              "Delhi": 0.0,
+              "Karnataka": 0.0,
+              "Maharashtra": 0.0,
+              "Punjab": 0.0,
+              "Tamil Nadu": 1.0,
+              "Telangana": 0.0,
+              "West Bengal": 0.0
+            },
+            "Delhi": {
+              "Delhi": 1.0,
+              "Karnataka": 0.0,
+              "Maharashtra": 0.0,
+              "Punjab": 0.0,
+              "Tamil Nadu": 0.0,
+              "Telangana": 0.0,
+              "West Bengal": 0.0
+            },
+            "Hyderabad": {
+              "Delhi": 0.0,
+              "Karnataka": 0.0,
+              "Maharashtra": 0.0,
+              "Punjab": 0.0,
+              "Tamil Nadu": 0.0,
+              "Telangana": 1.0,
+              "West Bengal": 0.0
+            },
+            "Kolkata": {
+              "Delhi": 0.0,
+              "Karnataka": 0.0,
+              "Maharashtra": 0.0,
+              "Punjab": 0.0,
+              "Tamil Nadu": 0.0,
+              "Telangana": 0.0,
+              "West Bengal": 1.0
+            },
+            "Mumbai": {
+              "Delhi": 0.0,
+              "Karnataka": 0.0,
+              "Maharashtra": 1.0,
+              "Punjab": 0.0,
+              "Tamil Nadu": 0.0,
+              "Telangana": 0.0,
+              "West Bengal": 0.0
+            }
+          }
+        }
+      ]
+    },
+    "churned": {
+      "partners": [
+        {
+          "partner": "is_active",
+          "cramers_v": 0.8851602114045947,
+          "chi2": 15670.171997076533,
+          "p_value": 0.0,
+          "conditional_probabilities": {
+            "False": {
+              "False": 0.019225487503433124,
+              "True": 0.9807745124965669
+            },
+            "True": {
+              "False": 0.8864974245768947,
+              "True": 0.11350257542310523
+            }
+          }
+        },
+        {
+          "partner": "satisfaction",
+          "cramers_v": 0.1398247209342314,
+          "chi2": 1560.9480543333616,
+          "p_value": 0.0,
+          "conditional_probabilities": {
+            "1.0": {
+              "False": 0.20209735103352125,
+              "True": 0.7979026489664788
+            },
+            "2.0": {
+              "False": 0.4697674418604651,
+              "True": 0.5302325581395348
+            },
+            "3.0": {
+              "False": 0.732360097323601,
+              "True": 0.26763990267639903
+            },
+            "4.0": {
+              "False": 0.8947368421052632,
+              "True": 0.10526315789473684
+            },
+            "5.0": {
+              "False": 1.0,
+              "True": 0.0
+            }
+          }
+        }
+      ]
+    },
+    "is_active": {
+      "partners": [
+        {
+          "partner": "churned",
+          "cramers_v": 0.8851602114045947,
+          "chi2": 15670.171997076533,
+          "p_value": 0.0,
+          "conditional_probabilities": {
+            "False": {
+              "False": 0.05491272798587958,
+              "True": 0.9450872720141205
+            },
+            "True": {
+              "False": 0.9585933829944299,
+              "True": 0.04140661700557009
+            }
+          }
+        },
+        {
+          "partner": "satisfaction",
+          "cramers_v": 0.12709438574757956,
+          "chi2": 1289.6541538221954,
+          "p_value": 5.824718816236763e-278,
+          "conditional_probabilities": {
+            "1.0": {
+              "False": 0.7775959265320967,
+              "True": 0.22240407346790325
+            },
+            "2.0": {
+              "False": 0.5262458471760797,
+              "True": 0.47375415282392025
+            },
+            "3.0": {
+              "False": 0.2846715328467153,
+              "True": 0.7153284671532847
+            },
+            "4.0": {
+              "False": 0.23684210526315788,
+              "True": 0.7631578947368421
+            },
+            "5.0": {
+              "False": 0.0,
+              "True": 1.0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "cat_num_dependencies": {
+    "age": {
+      "partner": "occupation",
+      "f_statistic": 2913.1492561559176,
+      "p_value": 0.0,
+      "conditional_stats": {
+        "Retired": {
+          "mean": 64.78966789667896,
+          "std": 3.8644042470878137,
+          "count": 271
+        },
+        "Salaried": {
+          "mean": 37.63291139240506,
+          "std": 9.235479181608609,
+          "count": 11613
+        },
+        "Self-Employed": {
+          "mean": 37.57242339832869,
+          "std": 9.536573832333358,
+          "count": 4308
+        },
+        "Student": {
+          "mean": 18.719218537028624,
+          "std": 1.0944652496043024,
+          "count": 2201
+        },
+        "Unemployed": {
+          "mean": 32.928344958782496,
+          "std": 11.575423393863616,
+          "count": 1577
+        }
+      }
+    },
+    "income": {
+      "partner": "membership_tier",
+      "f_statistic": 21944.917064943682,
+      "p_value": 0.0,
+      "conditional_stats": {
+        "Bronze": {
+          "mean": 23511.486949431597,
+          "std": 11358.602585481474,
+          "count": 10768
+        },
+        "Gold": {
+          "mean": 72534.60857751037,
+          "std": 11600.004200280173,
+          "count": 2717
+        },
+        "Platinum": {
+          "mean": 112135.41581650796,
+          "std": 34331.524919991374,
+          "count": 1465
+        },
+        "Silver": {
+          "mean": 45422.68995229753,
+          "std": 10947.684374163504,
+          "count": 4970
+        }
+      }
+    },
+    "orders_per_month": {
+      "partner": "membership_tier",
+      "f_statistic": 2894.733339784004,
+      "p_value": 0.0,
+      "conditional_stats": {
+        "Bronze": {
+          "mean": 2.177738712065137,
+          "std": 1.5108650400781638,
+          "count": 10808
+        },
+        "Gold": {
+          "mean": 4.509170946441673,
+          "std": 2.1013630351290584,
+          "count": 2726
+        },
+        "Platinum": {
+          "mean": 5.989823609226594,
+          "std": 2.443228861312548,
+          "count": 1474
+        },
+        "Silver": {
+          "mean": 3.0651041666666665,
+          "std": 1.7903901877539756,
+          "count": 4992
+        }
+      }
+    },
+    "spend_per_order": {
+      "partner": "membership_tier",
+      "f_statistic": 127.30573651920731,
+      "p_value": 1.0958335564139165e-81,
+      "conditional_stats": {
+        "Bronze": {
+          "mean": 1775.4190858623242,
+          "std": 1084.066215343126,
+          "count": 10808
+        },
+        "Gold": {
+          "mean": 2082.2526302274396,
+          "std": 1243.9022510372156,
+          "count": 2726
+        },
+        "Platinum": {
+          "mean": 2307.6584124830392,
+          "std": 1378.407721835031,
+          "count": 1474
+        },
+        "Silver": {
+          "mean": 1886.0657411858974,
+          "std": 1133.5090489382833,
+          "count": 4992
+        }
+      }
+    },
+    "loyalty_points": {
+      "partner": "membership_tier",
+      "f_statistic": 8448.855597023039,
+      "p_value": 0.0,
+      "conditional_stats": {
+        "Bronze": {
+          "mean": 2.0758697261287935,
+          "std": 5.252293098523659,
+          "count": 10808
+        },
+        "Gold": {
+          "mean": 15.00696991929567,
+          "std": 8.591846951157276,
+          "count": 2726
+        },
+        "Platinum": {
+          "mean": 29.420624151967434,
+          "std": 13.148902297611919,
+          "count": 1474
+        },
+        "Silver": {
+          "mean": 5.893830128205129,
+          "std": 5.990706778161723,
+          "count": 4992
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,547 @@
+{
+  "dataset_name": "sample_customers",
+  "n_rows": 20000,
+  "n_columns": 21,
+  "columns": {
+    "customer_id": {
+      "name": "customer_id",
+      "column_type": "identifier",
+      "missing_fraction": 0.0,
+      "n_unique": 20000,
+      "numeric": {},
+      "categorical": {},
+      "datetime": {},
+      "boolean": {},
+      "identifier": {
+        "min": 100001.0,
+        "max": 120000.0,
+        "is_integer": true
+      },
+      "notes": [
+        "identifier column - excluded from synthetic generation"
+      ]
+    },
+    "age": {
+      "name": "age",
+      "column_type": "numeric",
+      "missing_fraction": 0.0,
+      "n_unique": 62,
+      "numeric": {
+        "count": 20000,
+        "mean": 35.5374,
+        "std": 11.269421069094877,
+        "min": 18.0,
+        "max": 80.0,
+        "q1": 27.0,
+        "median": 35.0,
+        "q3": 43.0,
+        "skew": 0.3351161184081681,
+        "kurtosis": -0.3643863622977772,
+        "is_integer": true,
+        "distribution": {
+          "family": "lognormal",
+          "params": [
+            10.021105439218363,
+            17.999999999999996,
+            0.753353063745312
+          ],
+          "aic": 137622.4264454794,
+          "log_likelihood": -68808.2132227397
+        }
+      },
+      "categorical": {},
+      "datetime": {},
+      "boolean": {},
+      "identifier": {},
+      "notes": []
+    },
+    "occupation": {
+      "name": "occupation",
+      "column_type": "categorical",
+      "missing_fraction": 0.0015,
+      "n_unique": 5,
+      "numeric": {},
+      "categorical": {
+        "n_categories": 5,
+        "mode": "Salaried",
+        "max_probability": 0.5815222834251377,
+        "probabilities": {
+          "Salaried": 0.5815222834251377,
+          "Self-Employed": 0.2157235853780671,
+          "Student": 0.11021532298447671,
+          "Unemployed": 0.07896845267901853,
+          "Retired": 0.01357035553329995
+        },
+        "entropy": 1.6562179772629977
+      },
+      "datetime": {},
+      "boolean": {},
+      "identifier": {},
+      "notes": [
+        "0.1% missing values"
+      ]
+    },
+    "marital_status": {
+      "name": "marital_status",
+      "column_type": "categorical",
+      "missing_fraction": 0.0,
+      "n_unique": 4,
+      "numeric": {},
+      "categorical": {
+        "n_categories": 4,
+        "mode": "Married",
+        "max_probability": 0.6005,
+        "probabilities": {
+          "Married": 0.6005,
+          "Single": 0.3657,
+          "Divorced": 0.0283,
+          "Widowed": 0.0055
+        },
+        "entropy": 1.1593880761542887
+      },
+      "datetime": {},
+      "boolean": {},
+      "identifier": {},
+      "notes": []
+    },
+    "income": {
+      "name": "income",
+      "column_type": "numeric",
+      "missing_fraction": 0.004,
+      "n_unique": 19455,
+      "numeric": {
+        "count": 19920,
+        "mean": 42182.59920736336,
+        "std": 29687.12062174857,
+        "min": 3000.0,
+        "max": 384494.3101663152,
+        "q1": 21938.307825703323,
+        "median": 36509.77067751826,
+        "q3": 55158.54881455928,
+        "skew": NaN,
+        "kurtosis": NaN,
+        "is_integer": false,
+        "distribution": {
+          "family": "gamma",
+          "params": [
+            2.0967550655164846,
+            -187.95048428931804,
+            20114.477008961952
+          ],
+          "aic": 458950.1840524437,
+          "log_likelihood": -229472.09202622186
+        }
+      },
+      "categorical": {},
+      "datetime": {},
+      "boolean": {},
+      "identifier": {},
+      "notes": [
+        "0.4% missing values"
+      ]
+    },
+    "discount_sensitivity": {
+      "name": "discount_sensitivity",
+      "column_type": "categorical",
+      "missing_fraction": 0.0,
+      "n_unique": 5,
+      "numeric": {},
+      "categorical": {
+        "n_categories": 5,
+        "mode": "5.0",
+        "max_probability": 0.5709,
+        "probabilities": {
+          "5.0": 0.5709,
+          "4.0": 0.32535,
+          "3.0": 0.0941,
+          "2.0": 0.00905,
+          "1.0": 0.0006
+        },
+        "entropy": 1.3774281536123085
+      },
+      "datetime": {},
+      "boolean": {},
+      "identifier": {},
+      "notes": []
+    },
+    "satisfaction": {
+      "name": "satisfaction",
+      "column_type": "categorical",
+      "missing_fraction": 0.002,
+      "n_unique": 5,
+      "numeric": {},
+      "categorical": {
+        "n_categories": 5,
+        "mode": "1.0",
+        "max_probability": 0.8265030060120241,
+        "probabilities": {
+          "1.0": 0.8265030060120241,
+          "2.0": 0.15080160320641284,
+          "3.0": 0.020591182364729458,
+          "4.0": 0.001903807615230461,
+          "5.0": 0.0002004008016032064
+        },
+        "entropy": 0.7738062519504739
+      },
+      "datetime": {},
+      "boolean": {},
+      "identifier": {},
+      "notes": [
+        "0.2% missing values"
+      ]
+    },
+    "membership_tier": {
+      "name": "membership_tier",
+      "column_type": "categorical",
+      "missing_fraction": 0.0,
+      "n_unique": 4,
+      "numeric": {},
+      "categorical": {
+        "n_categories": 4,
+        "mode": "Bronze",
+        "max_probability": 0.5404,
+        "probabilities": {
+          "Bronze": 0.5404,
+          "Silver": 0.2496,
+          "Gold": 0.1363,
+          "Platinum": 0.0737
+        },
+        "entropy": 1.6487534491519755
+      },
+      "datetime": {},
+      "boolean": {},
+      "identifier": {},
+      "notes": []
+    },
+    "city": {
+      "name": "city",
+      "column_type": "categorical",
+      "missing_fraction": 0.003,
+      "n_unique": 7,
+      "numeric": {},
+      "categorical": {
+        "n_categories": 7,
+        "mode": "Delhi",
+        "max_probability": 0.24719157472417252,
+        "probabilities": {
+          "Delhi": 0.24719157472417252,
+          "Mumbai": 0.21213640922768304,
+          "Bangalore": 0.17437311935807423,
+          "Hyderabad": 0.13480441323971915,
+          "Chennai": 0.12778335005015046,
+          "Kolkata": 0.10125376128385155,
+          "Chandigarh": 0.0024573721163490474
+        },
+        "entropy": 2.537181901055085
+      },
+      "datetime": {},
+      "boolean": {},
+      "identifier": {},
+      "notes": [
+        "0.3% missing values"
+      ]
+    },
+    "state": {
+      "name": "state",
+      "column_type": "categorical",
+      "missing_fraction": 0.0,
+      "n_unique": 7,
+      "numeric": {},
+      "categorical": {
+        "n_categories": 7,
+        "mode": "Delhi",
+        "max_probability": 0.24705,
+        "probabilities": {
+          "Delhi": 0.24705,
+          "Maharashtra": 0.21225,
+          "Karnataka": 0.1743,
+          "Telangana": 0.13475,
+          "Tamil Nadu": 0.1277,
+          "West Bengal": 0.1015,
+          "Punjab": 0.00245
+        },
+        "entropy": 2.537310610424355
+      },
+      "datetime": {},
+      "boolean": {},
+      "identifier": {},
+      "notes": []
+    },
+    "product_category": {
+      "name": "product_category",
+      "column_type": "categorical",
+      "missing_fraction": 0.0,
+      "n_unique": 6,
+      "numeric": {},
+      "categorical": {
+        "n_categories": 6,
+        "mode": "Electronics",
+        "max_probability": 0.24445,
+        "probabilities": {
+          "Electronics": 0.24445,
+          "Fashion": 0.21915,
+          "Home": 0.17445,
+          "Grocery": 0.16235,
+          "Beauty": 0.12205,
+          "Sports": 0.07755
+        },
+        "entropy": 2.4984487410469884
+      },
+      "datetime": {},
+      "boolean": {},
+      "identifier": {},
+      "notes": []
+    },
+    "device_type": {
+      "name": "device_type",
+      "column_type": "categorical",
+      "missing_fraction": 0.0,
+      "n_unique": 3,
+      "numeric": {},
+      "categorical": {
+        "n_categories": 3,
+        "mode": "Mobile",
+        "max_probability": 0.66865,
+        "probabilities": {
+          "Mobile": 0.66865,
+          "Desktop": 0.2419,
+          "Tablet": 0.08945
+        },
+        "entropy": 1.1950982175472773
+      },
+      "datetime": {},
+      "boolean": {},
+      "identifier": {},
+      "notes": []
+    },
+    "preferred_payment": {
+      "name": "preferred_payment",
+      "column_type": "categorical",
+      "missing_fraction": 0.0,
+      "n_unique": 4,
+      "numeric": {},
+      "categorical": {
+        "n_categories": 4,
+        "mode": "UPI",
+        "max_probability": 0.63495,
+        "probabilities": {
+          "UPI": 0.63495,
+          "Card": 0.17585,
+          "Cash": 0.119,
+          "Wallet": 0.0702
+        },
+        "entropy": 1.4915101602962886
+      },
+      "datetime": {},
+      "boolean": {},
+      "identifier": {},
+      "notes": []
+    },
+    "referral_source": {
+      "name": "referral_source",
+      "column_type": "categorical",
+      "missing_fraction": 0.0,
+      "n_unique": 4,
+      "numeric": {},
+      "categorical": {
+        "n_categories": 4,
+        "mode": "Search",
+        "max_probability": 0.25205,
+        "probabilities": {
+          "Search": 0.25205,
+          "Friend": 0.2505,
+          "Social Media": 0.24995,
+          "Ad": 0.2475
+        },
+        "entropy": 1.9999690849732108
+      },
+      "datetime": {},
+      "boolean": {},
+      "identifier": {},
+      "notes": []
+    },
+    "orders_per_month": {
+      "name": "orders_per_month",
+      "column_type": "numeric",
+      "missing_fraction": 0.0,
+      "n_unique": 18,
+      "numeric": {
+        "count": 20000,
+        "mean": 2.99795,
+        "std": 2.1003252999995157,
+        "min": 0.0,
+        "max": 17.0,
+        "q1": 1.0,
+        "median": 3.0,
+        "q3": 4.0,
+        "skew": 1.0003096794007484,
+        "kurtosis": 1.36283934179224,
+        "is_integer": true,
+        "distribution": {
+          "family": "gamma",
+          "params": [
+            2.8386720925047664,
+            -0.6276595448588995,
+            1.27455711523908
+          ],
+          "aic": 82209.98241606384,
+          "log_likelihood": -41101.99120803192
+        }
+      },
+      "categorical": {},
+      "datetime": {},
+      "boolean": {},
+      "identifier": {},
+      "notes": []
+    },
+    "spend_per_order": {
+      "name": "spend_per_order",
+      "column_type": "numeric",
+      "missing_fraction": 0.0,
+      "n_unique": 19353,
+      "numeric": {
+        "count": 20000,
+        "mean": 1884.0839414999998,
+        "std": 1154.0040491217508,
+        "min": 191.36,
+        "max": 16038.27,
+        "q1": 1098.335,
+        "median": 1603.65,
+        "q3": 2345.99,
+        "skew": 2.094843470182325,
+        "kurtosis": 8.828833669267052,
+        "is_integer": false,
+        "distribution": {
+          "family": "lognormal",
+          "params": [
+            0.5695633496586306,
+            24.480755696133812,
+            1577.7921571682916
+          ],
+          "aic": 328799.4019264706,
+          "log_likelihood": -164396.7009632353
+        }
+      },
+      "categorical": {},
+      "datetime": {},
+      "boolean": {},
+      "identifier": {},
+      "notes": []
+    },
+    "churned": {
+      "name": "churned",
+      "column_type": "boolean",
+      "missing_fraction": 0.0,
+      "n_unique": 2,
+      "numeric": {},
+      "categorical": {},
+      "datetime": {},
+      "boolean": {
+        "p_true": 0.74505,
+        "count": 20000
+      },
+      "identifier": {},
+      "notes": []
+    },
+    "is_active": {
+      "name": "is_active",
+      "column_type": "boolean",
+      "missing_fraction": 0.0,
+      "n_unique": 2,
+      "numeric": {},
+      "categorical": {},
+      "datetime": {},
+      "boolean": {
+        "p_true": 0.2718,
+        "count": 20000
+      },
+      "identifier": {},
+      "notes": []
+    },
+    "tenure_months": {
+      "name": "tenure_months",
+      "column_type": "numeric",
+      "missing_fraction": 0.0,
+      "n_unique": 73,
+      "numeric": {
+        "count": 20000,
+        "mean": 36.07345,
+        "std": 20.77679808980308,
+        "min": 0.0,
+        "max": 72.0,
+        "q1": 18.0,
+        "median": 36.0,
+        "q3": 54.0,
+        "skew": -0.015192756475315608,
+        "kurtosis": -1.198226848560692,
+        "is_integer": true,
+        "distribution": {
+          "family": "uniform",
+          "params": [
+            0.0,
+            72.0
+          ],
+          "aic": 171070.6447606422,
+          "log_likelihood": -85533.3223803211
+        }
+      },
+      "categorical": {},
+      "datetime": {},
+      "boolean": {},
+      "identifier": {},
+      "notes": []
+    },
+    "loyalty_points": {
+      "name": "loyalty_points",
+      "column_type": "numeric",
+      "missing_fraction": 0.0,
+      "n_unique": 91,
+      "numeric": {
+        "count": 20000,
+        "mean": 6.80665,
+        "std": 10.287475753816718,
+        "min": -18.0,
+        "max": 78.0,
+        "q1": 0.0,
+        "median": 5.0,
+        "q3": 10.0,
+        "skew": 1.6815131084222057,
+        "kurtosis": 4.355564752133817,
+        "is_integer": true,
+        "distribution": {
+          "family": "gamma",
+          "params": [
+            3.9227712986714534,
+            -12.186751965956564,
+            4.83575904853245
+          ],
+          "aic": 143519.71873556945,
+          "log_likelihood": -71756.85936778472
+        }
+      },
+      "categorical": {},
+      "datetime": {},
+      "boolean": {},
+      "identifier": {},
+      "notes": []
+    },
+    "signup_date": {
+      "name": "signup_date",
+      "column_type": "datetime",
+      "missing_fraction": 0.0,
+      "n_unique": 2190,
+      "numeric": {},
+      "categorical": {},
+      "datetime": {
+        "min_epoch": 1577836800,
+        "max_epoch": 1766966400,
+        "n_valid": 20000
+      },
+      "boolean": {},
+      "identifier": {},
+      "notes": []
+    }
+  },
+  "missing_overall": 0.0005,
+  "generated_at": "2026-12-30T01:13:46.128154"
+}
