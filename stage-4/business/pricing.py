@@ -131,8 +131,8 @@ def simulate_discount(
     elasticity = customer_elasticity(df)
     price_change = -discount_pct  # discount = price reduction
 
-    orders_new = df["orders_per_month"].copy()
-    spend_new = df["spend_per_order"].copy()
+    orders_new = _numeric(df["orders_per_month"]).astype(float)
+    spend_new = _numeric(df["spend_per_order"]).astype(float)
     orders_new[mask] = orders_new[mask] * (1.0 + elasticity[mask] * price_change)
     orders_new[mask] = orders_new[mask].clip(lower=0)
     spend_new[mask] = spend_new[mask] * (1.0 + price_change)

@@ -21,7 +21,7 @@ from pathlib import Path
 import pandas as pd
 
 # Allow importing both stage-2 (population generation) and stage-4 (business).
-STAGE2 = Path(__file__).resolve().parent.parent.parent / "stage-2-synthetic-population"
+STAGE2 = Path(__file__).resolve().parent.parent.parent / "stage-2"
 STAGE4 = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(STAGE2))
 sys.path.insert(0, str(STAGE4))

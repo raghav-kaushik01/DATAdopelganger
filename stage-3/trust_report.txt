@@ -1,0 +1,64 @@
+============================================================
+             DATA DOPPELGANGER
+          TRUST EVALUATION REPORT
+============================================================
+Generated At: 2026-12-30 11:19:41
+
+1. OVERALL TRUST SCORE
+------------------------------------------------------------
+Overall Score: 96.45/100
+Evaluation Coverage: 100.0%
+
+2. COMPONENT SCORES
+------------------------------------------------------------
+Statistical Fidelity: 99.14/100
+Distribution Similarity: 94.25/100
+Correlation Similarity: 91.97/100
+ML Utility: 100/100
+
+3. STATISTICAL FIDELITY
+------------------------------------------------------------
+     Column  Real Mean  Synthetic Mean  Mean Error (%)  Real Median  Synthetic Median  Real Std  Synthetic Std  Real Min  Synthetic Min   Real Max  Synthetic Max
+        Age  20.990000       21.036791        0.222919    21.000000         20.944647  2.073983       1.940410 18.000000      18.000000  24.000000      24.337323
+Study_Hours   4.919656        4.956663        0.752246     4.991616          4.954381  1.858748       1.755604  0.000000       0.000000  10.440338      10.340255
+ Attendance  75.890304       77.209016        1.737655    75.946072         77.617402 11.453797      10.442035 36.104792      50.587530 100.000000     100.000000
+       CGPA   7.554707        7.608274        0.709058     7.535537          7.505886  0.927927       0.883934  5.304366       5.193747  10.000000      10.000000
+
+4. DISTRIBUTION COMPARISON
+------------------------------------------------------------
+     Column        Type                   Metric  Difference  Similarity (%)
+        Age   Numerical             KS Statistic    0.127778       87.222222
+     Gender Categorical Total Variation Distance    0.011111       98.888889
+     Branch Categorical Total Variation Distance    0.018889       98.111111
+Study_Hours   Numerical             KS Statistic    0.057222       94.277778
+ Attendance   Numerical             KS Statistic    0.065000       93.500000
+       CGPA   Numerical             KS Statistic    0.068333       93.166667
+ Internship Categorical Total Variation Distance    0.054444       94.555556
+
+5. CORRELATION ANALYSIS
+------------------------------------------------------------
+  Column 1    Column 2  Real Correlation  Synthetic Correlation  Difference  Similarity (%)
+       Age Study_Hours         -0.012290              -0.113614    0.101324       89.867613
+       Age  Attendance          0.029653              -0.059650    0.089303       91.069705
+       Age        CGPA         -0.052428              -0.148746    0.096318       90.368185
+Attendance Study_Hours          0.090163               0.024087    0.066076       93.392396
+Attendance        CGPA          0.332024               0.318226    0.013798       98.620165
+      CGPA Study_Hours          0.620818               0.505547    0.115271       88.472942
+
+6. MACHINE LEARNING UTILITY
+------------------------------------------------------------
+{'real_data_model': {'accuracy': 0.58, 'f1_score': 0.5741740226986128}, 'synthetic_data_model': {'accuracy': 0.78, 'f1_score': 0.7698461538461538}}
+
+7. PRIVACY RISK ANALYSIS
+------------------------------------------------------------
+{'synthetic_records': 180, 'exact_duplicates': 0, 'duplicate_percentage': 0.0, 'average_nearest_distance': 0.24643181190993824, 'minimum_nearest_distance': 0.06954108849208261, 'median_nearest_distance': 0.24254364567334802}
+
+8. FAIRNESS ANALYSIS
+------------------------------------------------------------
+ Group  Representation (%)_Real  Positive Outcome Rate (%)_Real  Records_Real  Representation (%)_Synthetic  Positive Outcome Rate (%)_Synthetic  Records_Synthetic  Representation Difference  Outcome Rate Difference
+Female                     50.0                            56.0           100                     51.111111                            61.956522                 92                   1.111111                 5.956522
+  Male                     50.0                            62.0           100                     48.888889                            67.045455                 88                   1.111111                 5.045455
+
+============================================================
+                 END OF REPORT
+============================================================

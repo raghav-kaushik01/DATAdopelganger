@@ -1,0 +1,27 @@
+# ============================================================
+# DATA DOPPELGANGER — UNIFIED REQUIREMENTS
+# All dependencies for all stages (1, 2, 3, 4).
+# Install once:  pip install -r requirements/requirements.txt
+# ============================================================
+
+# --- Core data / math ---
+pandas>=2.0
+numpy>=1.24
+scipy>=1.10
+
+# --- Machine learning / statistics ---
+scikit-learn>=1.3
+
+# --- Data export (Stage 2 Module 5: Parquet) ---
+pyarrow>=14.0
+
+# --- Visualization (Stage 1) ---
+matplotlib
+seaborn
+plotly
+
+# --- Dashboards / apps (Stage 1) ---
+streamlit
+
+# --- Testing ---
+pytest>=7.0
