@@ -1,0 +1,160 @@
+{
+  "overview": {
+    "estimated_revenue": 61315944.68,
+    "predicted_churn_rate": 0.75,
+    "predicted_retention_rate": 0.25,
+    "n_segments": 5,
+    "total_customers": 5000
+  },
+  "segments": [
+    {
+      "segment_id": 0,
+      "customers": 1394,
+      "avg_income": 33497.88,
+      "avg_orders": 2.56,
+      "avg_spend": 1836.91,
+      "avg_satisfaction": 1.0,
+      "churn_rate": 0.791
+    },
+    {
+      "segment_id": 1,
+      "customers": 862,
+      "avg_income": 33142.18,
+      "avg_orders": 2.51,
+      "avg_spend": 1726.13,
+      "avg_satisfaction": 1.09,
+      "churn_rate": 0.787
+    },
+    {
+      "segment_id": 2,
+      "customers": 706,
+      "avg_income": 35353.75,
+      "avg_orders": 2.74,
+      "avg_spend": 1838.94,
+      "avg_satisfaction": 2.18,
+      "churn_rate": 0.496
+    },
+    {
+      "segment_id": 3,
+      "customers": 722,
+      "avg_income": 92033.25,
+      "avg_orders": 5.96,
+      "avg_spend": 2289.45,
+      "avg_satisfaction": 1.14,
+      "churn_rate": 0.778
+    },
+    {
+      "segment_id": 4,
+      "customers": 1316,
+      "avg_income": 34028.83,
+      "avg_orders": 2.49,
+      "avg_spend": 1944.85,
+      "avg_satisfaction": 1.0,
+      "churn_rate": 0.808
+    }
+  ],
+  "revenue": {
+    "baseline_revenue": 29962613.32,
+    "price_change_impact": 10.0,
+    "revenue_change_pct": -7.89,
+    "discount_impact_pct": 1.44,
+    "subscription": {
+      "monthly_price": 199.0,
+      "subscribers": 5000,
+      "one_off_monthly_revenue": 29962613.32,
+      "subscription_12m_revenue": 9146834.26,
+      "subscription_monthly_equivalent": 762236.19
+    }
+  },
+  "churn": {
+    "model_metrics": {
+      "logistic": {
+        "accuracy": 0.766,
+        "roc_auc": 0.6213
+      },
+      "random_forest": {
+        "accuracy": 0.759,
+        "roc_auc": 0.6063
+      },
+      "gradient_boosting": {
+        "accuracy": 0.764,
+        "roc_auc": 0.617
+      }
+    },
+    "high_risk_customers": 4283,
+    "high_risk_fraction": 0.8566,
+    "avg_churn_risk": 0.7498,
+    "high_risk_by_segment": {
+      "Standard Customers": 1376,
+      "Potential Churners": 1304,
+      "Budget-Conscious": 832,
+      "High-Spenders": 644,
+      "Frequent Buyers": 127
+    }
+  },
+  "retention": {
+    "strategy": "discount",
+    "effectiveness": 0.2,
+    "target_segment": "Potential Churners",
+    "customers_targeted": 1316,
+    "expected_churn_rate_baseline": 0.7498,
+    "expected_churn_rate_new": 0.7076,
+    "customers_saved_estimate": 211
+  },
+  "scenarios": [
+    {
+      "scenario": "baseline",
+      "params": {},
+      "revenue_mean": 61315944.68,
+      "revenue_ci95": "60929226.74 - 61664800.35",
+      "churn_rate_mean": 0.75,
+      "churn_ci95": "0.75 - 0.75",
+      "retention_rate_mean": 0.25
+    },
+    {
+      "scenario": "scenario_0",
+      "params": {
+        "price_change_pct": 10
+      },
+      "revenue_mean": 56476843.31,
+      "revenue_ci95": "56126305.23 - 56793993.67",
+      "churn_rate_mean": 0.75,
+      "churn_ci95": "0.75 - 0.75",
+      "retention_rate_mean": 0.25
+    },
+    {
+      "scenario": "scenario_1",
+      "params": {
+        "income_change_pct": 10
+      },
+      "revenue_mean": 61315944.68,
+      "revenue_ci95": "60929226.74 - 61664800.35",
+      "churn_rate_mean": 0.75,
+      "churn_ci95": "0.75 - 0.75",
+      "retention_rate_mean": 0.25
+    },
+    {
+      "scenario": "scenario_2",
+      "params": {
+        "marketing_multiplier": 2.0
+      },
+      "revenue_mean": 70513336.38,
+      "revenue_ci95": "70068610.76 - 70914520.4",
+      "churn_rate_mean": 0.75,
+      "churn_ci95": "0.75 - 0.75",
+      "retention_rate_mean": 0.25
+    },
+    {
+      "scenario": "scenario_3",
+      "params": {
+        "retention_campaign": 0.2
+      },
+      "revenue_mean": 61303397.06,
+      "revenue_ci95": "60939869.71 - 61641628.3",
+      "churn_rate_mean": 0.6,
+      "churn_ci95": "0.6 - 0.6",
+      "retention_rate_mean": 0.4
+    }
+  ],
+  "uncertainty_note": "Revenue and churn figures include 95% confidence intervals from Monte Carlo simulation (200 runs per scenario)."
+}
