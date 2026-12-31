@@ -1,97 +1,46 @@
 # DATA Doppelgänger
 
-**A data-intelligence and synthetic-population toolkit for exploring customer data and generating statistically similar artificial populations.**
+**Profile customer data, generate a synthetic population, evaluate it, and test business ideas on it through a web app with a 3D city.**
 
-DATA Doppelgänger is organised into two development stages:
+| Part | What it does |
+|---|---|
+| Stage 1: Data Intelligence | Console report on a CSV: column types, quality, statistics, distributions, correlations, insights |
+| Stage 2: Synthetic Population | Learns distributions and dependencies, generates synthetic records, exports CSV or Parquet |
+| Stage 3: Evaluation and Trust | Scores synthetic data against real data and writes a trust report |
+| Stage 4: Business Simulation | Segmentation, pricing, churn and retention, what-if scenarios, dashboard |
+| Web app (`server.py`, `screen1/`) | Product launch form, results analysis and a 3D city view |
 
-- **Stage 1 – Data Intelligence Engine:** inspects a CSV dataset and produces a console-based report covering column types, data quality, descriptive statistics, distributions, correlations, and rule-based insights.
-- **Stage 2 – Synthetic Population Engine:** learns statistical patterns and selected relationships from a dataset, generates synthetic records, creates condition-based subgroups, and exports the results to CSV or Parquet.
+> **Important:** Synthetic records and simulation outputs are model estimates, not real customers, actual sales or guaranteed forecasts.
 
-The repository currently contains the two Python stages. The interactive marketing/product launch interface shown in separate demos is not part of the source tree documented here; this README describes only functionality verified in the repository.
+## Quick start
 
----
+Python 3.10 or newer is recommended.
 
-## Contents
+```bash
+git clone https://github.com/raghav-kaushik01/DATAdopelganger.git
+cd DATAdopelganger
+python -m venv venv
+# Windows PowerShell:  .\venv\Scripts\Activate.ps1
+# macOS / Linux:       source venv/bin/activate
+pip install -r requirements/requirements.txt
+python server.py
+```
 
-- [What the project does](#what-the-project-does)
-- [Repository structure](#repository-structure)
-- [Stage 1: Data Intelligence Engine](#stage-1-data-intelligence-engine)
-- [Stage 2: Synthetic Population Engine](#stage-2-synthetic-population-engine)
-- [How the Stage 2 pipeline works](#how-the-stage-2-pipeline-works)
-- [Installation](#installation)
-- [Run Stage 1](#run-stage-1)
-- [Run Stage 2](#run-stage-2)
-- [Run the tests](#run-the-tests)
-- [Data and generated artifacts](#data-and-generated-artifacts)
-- [Technical design notes and limitations](#technical-design-notes-and-limitations)
-- [Contributing](#contributing)
-
----
-
-## What the project does
-
-The project explores two connected data workflows:
-
-1. **Understand a dataset.** Load tabular data, identify column types, inspect missing values and duplicates, calculate descriptive statistics, detect potential outliers, examine numerical relationships, and generate basic textual insights.
-2. **Learn and reproduce population patterns.** Learn per-column distributions and probabilities, identify selected dependencies between columns, generate artificial records from those learned patterns, request subgroups using conditions, and save the generated data.
-
-The intention is to preserve useful statistical structure—not to copy rows from the source dataset. Generated identifiers are freshly created, and the generator samples values from learned summaries and distributions.
-
-> **Important:** Synthetic records are model-generated data, not real customers or guaranteed replicas of real-world behaviour. Statistical similarity on selected metrics does not establish privacy protection, causal validity, or suitability for every downstream use. Validate generated data for the intended application.
+Wait for `Open http://localhost:8080` (the server first generates the population and trains the churn models). The 3D pages load Three.js and fonts from the internet. Do not use `python -m http.server`: it cannot answer the results requests.
 
 ## Repository structure
 
 ```text
 DATAdopelganger/
-├── stage-1/
-│   ├── main.py
-│   ├── requirements.txt
-│   ├── README.md
-│   ├── data/
-│   │   └── raw/
-│   │       └── students.csv
-│   └── engine/
-│       ├── __init__.py
-│       ├── ingestion.py
-│       ├── classification.py
-│       ├── quality.py
-│       ├── statistics.py
-│       ├── distributions.py
-│       ├── relationships.py
-│       └── insights.py
-│
-└── stage-2/
-    ├── requirements.txt
-    ├── conftest.py
-    ├── population/
-    │   ├── __init__.py
-    │   ├── schema.py
-    │   ├── column_classifier.py
-    │   ├── learner.py
-    │   ├── dependencies.py
-    │   ├── generator.py
-    │   ├── conditional.py
-    │   └── exporter.py
-    ├── scripts/
-    │   ├── generate_sample_data.py
-    │   ├── run_module1.py
-    │   └── run_pipeline.py
-    ├── tests/
-    │   ├── test_module1.py
-    │   ├── test_dependencies.py
-    │   ├── test_generator.py
-    │   ├── test_conditional.py
-    │   └── test_exporter.py
-    └── data/
-        ├── sample_customers.csv
-        ├── dataset_profile.json
-        ├── dependencies.json
-        ├── synthetic_population.csv
-        ├── synthetic_population.parquet
-        └── subgroup_delhi_20_30.csv
+├── requirements/requirements.txt   # dependencies for all stages
+├── server.py                       # serves screen1/ and POST /api/results
+├── apply_fixes.py                  # optional fix for stage-4 scenarios.py
+├── screen1/                        # form, results page, 3D city
+├── stage-1/   main.py, engine/, data/
+├── stage-2/   population/, scripts/, tests/, data/
+├── stage-3/   evaluation/, test_stage3.py, trust_report.txt
+└── stage-4/   business/, scripts/, tests/, data/
 ```
-
-The data files shown under `stage-2/data/` are sample inputs and generated artifacts. The pipeline can recreate the profile, dependency report, and synthetic exports.
 
 ---
 
@@ -123,7 +72,7 @@ The console report contains:
 6. Numerical correlation matrix and strong relationships.
 7. Automatically generated textual insights.
 
-Stage 1 is currently a command-line analysis script. Although its requirements file includes Streamlit and visualisation packages, the checked-in `main.py` does not launch a Streamlit interface.
+Stage 1 is currently a command-line analysis script. Although the requirements file includes Streamlit and visualisation packages, the checked-in `main.py` does not launch a Streamlit interface.
 
 ---
 
@@ -280,124 +229,55 @@ The fidelity report is a small diagnostic comparison, not a comprehensive statis
 
 ---
 
-## Installation
+## Stage 3: Evaluation and Trust Engine
 
-### Requirements
+Modules in `stage-3/evaluation/` compare real and synthetic data on statistical fidelity, distributions, correlations, ML utility, privacy risk and fairness, and produce a weighted trust score and report.
 
-- Python 3.10 or newer is recommended.
-- `pip`
-- A terminal (PowerShell, Command Prompt, macOS Terminal, or Linux shell)
+`test_stage3.py` is a demonstration that creates its own 200-row **student** dataset. The checked-in `trust_report.txt` therefore does **not** validate the customer population used by Stage 4 or the web app.
 
-Use a separate virtual environment for each stage because the stages have different dependency files.
+## Stage 4: Business Simulation
 
-### Clone the repository
+`stage-4/scripts/run_stage4.py` generates 5,000 synthetic customers with Stage 2, then runs:
 
-```bash
-git clone https://github.com/raghav-kaushik01/DATAdopelganger.git
-cd DATAdopelganger
-```
+| Module | Purpose |
+|---|---|
+| `segmentation.py` | K-Means, hierarchical or DBSCAN clustering with segment labels |
+| `pricing.py` | Price changes, discounts, loyalty rewards, subscriptions |
+| `churn.py` | Logistic regression, random forest and gradient boosting churn models; retention simulation |
+| `scenarios.py` | Monte Carlo what-if scenarios |
+| `dashboard.py` | Text dashboard and `data/dashboard_report.json` |
 
-### Create and activate a virtual environment
+## Web app
 
-**Windows PowerShell:**
+1. Enter a product, price, discount, target segment, marketing multiplier, retention effectiveness (0 to 1) and monthly subscription price.
+2. **Show results** gives predicted buyers and revenue, a segment breakdown, churn, subscription revenue, and price, marketing and retention comparisons.
+3. **Launch** opens the 3D city. It animates a small representative crowd; its purchase counters are visual only, and the shopper profiles are randomly generated.
 
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
+Assumptions used by `server.py`:
 
-If PowerShell blocks activation, use Command Prompt:
+- Stage 4 has no adoption model for a new product, so the server assumes at most 25% of customers would try it (`MAX_TRIAL_RATE`), falling as price rises relative to each customer's spend.
+- Each doubling of marketing adds 15% to demand.
+- No costs are included, so revenue is not profit.
 
-```bat
-.venv\Scripts\activate.bat
-```
+## Run each stage
 
-**macOS / Linux:**
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
----
-
-## Run Stage 1
-
-From the repository root:
+From the repository root, with the environment active:
 
 ```bash
-cd stage-1
-pip install -r requirements.txt
-python main.py
+cd stage-1 && python main.py                # must run from inside stage-1
+cd ../stage-2 && python scripts/run_pipeline.py
+cd ../stage-3 && python test_stage3.py      # overwrites trust_report.txt
+cd ../stage-4 && python scripts/run_stage4.py
 ```
 
-Run the command from inside `stage-1`, because the script loads the relative path `data/raw/students.csv`.
-
-The script prints the analysis report in the terminal. It does not currently expose command-line arguments for selecting another CSV path.
-
----
-
-## Run Stage 2
-
-Open a new terminal (or deactivate the Stage 1 environment), then:
-
-```bash
-cd stage-2
-python -m venv .venv
-```
-
-Activate it using the platform-specific command above, then install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-### Option A – Run the complete pipeline
-
-```bash
-python scripts/run_pipeline.py
-```
-
-This runs all five modules, performs the included fidelity checks, creates a Delhi subgroup, and writes the generated artifacts into `stage-2/data/`.
-
-### Option B – Run only the statistical learning module
-
-```bash
-python scripts/run_module1.py
-```
-
-This loads the sample customer data, learns a dataset profile, saves `data/dataset_profile.json`, and prints a column-by-column summary.
-
-### Option C – Regenerate the sample customer dataset
-
-```bash
-python scripts/generate_sample_data.py
-```
-
-This script creates the sample customer CSV used by the Stage 2 demos. It uses a fixed NumPy random generator seed and defines relationships among demographic, income, shopping, satisfaction, churn, and loyalty-related columns.
-
-Running it overwrites `stage-2/data/sample_customers.csv`.
-
----
+Stage 2 also has `scripts/run_module1.py` (profile only) and `scripts/generate_sample_data.py` (overwrites the sample customer CSV).
 
 ## Run the tests
 
-From inside `stage-2`, install the requirements and run:
-
 ```bash
-python -m pytest -v
+cd stage-2 && python -m pytest -q    # 41 tests
+cd ../stage-4 && python -m pytest -q # 27 tests
 ```
-
-The tests cover:
-
-- Column classification and statistical learning.
-- Distribution fitting and learned probabilities.
-- Numeric and categorical dependency detection.
-- Synthetic generation shape, reproducibility, value ranges, and selected relationships.
-- Conditional generation for categorical, boolean, numeric, and combined conditions.
-- CSV and Parquet export behaviour.
-
-The checked-in test suite was run against this repository snapshot with **40 passed and 1 skipped**. The skipped test is the Parquet round-trip test when `pyarrow` is not installed; install the Stage 2 requirements to enable it.
 
 ---
 
@@ -434,7 +314,8 @@ The sample customer generator creates a synthetic example population with custom
 - **Missingness is profiled but not fully reproduced as a learned missing-data mechanism:** The current generator's main sampling paths do not explicitly recreate each column's learned missing fraction.
 - **Fidelity checks are limited:** The demo compares selected means, category proportions, and one correlation. It does not provide a full distributional, downstream-task, fairness, or privacy evaluation.
 - **Synthetic does not automatically mean anonymous:** Do not use sensitive source data without appropriate authorisation, safeguards, and privacy review. The repository does not implement differential privacy.
-- **Stage 1 and Stage 2 are separate workflows:** Stage 1 is a descriptive data-analysis script; Stage 2 is the synthetic-population package. The checked-in source does not currently connect Stage 1 outputs directly into Stage 2.
+- **Stage 1 is standalone:** its output is not fed into Stage 2. Stage 4 and the web app do use Stage 2's generator.
+- **Known issues in `stage-4/business/scenarios.py`:** the demand noise roughly doubles absolute scenario revenue, and changing income has no effect. Run `python apply_fixes.py` from the root to fix both; it assumes +10% income gives +5% spend per order. The web app reports only relative change from this module.
 
 ---
 
@@ -443,12 +324,12 @@ The sample customer generator creates a synthetic example population with custom
 Contributions are welcome. A useful contribution should:
 
 1. Explain the problem being addressed.
-2. Keep the Stage 1 and Stage 2 responsibilities clear.
+2. Keep the responsibilities of each stage clear.
 3. Add or update tests for changed behaviour.
 4. Document new parameters, assumptions, and limitations.
 5. Avoid describing a feature as implemented unless it exists in the source and has been verified.
 
-For changes to Stage 2, run the test suite from the `stage-2/` directory before submitting a pull request.
+For changes to Stage 2 or Stage 4, run that stage's tests before submitting a pull request.
 
 ---
 
