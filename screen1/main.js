@@ -32,23 +32,26 @@ scene.add(dir);
 const grid = new THREE.GridHelper(120, 60, 0x2a3350, 0x182034);
 scene.add(grid);
 
-// ---- a few floating wireframe shapes for depth ----
+// ---- floating elemental cubes: fire, water, earth, air ----
+const elements = [
+  { color: 0xff6a2b, emissive: 0xb52a00, roughness: 0.6, opacity: 0.9 },   // fire
+  { color: 0x2f9dff, emissive: 0x06356e, roughness: 0.15, opacity: 0.75 }, // water
+  { color: 0x8a6a42, emissive: 0x1f2a10, roughness: 1.0, opacity: 1.0 },   // earth
+  { color: 0xd9f4ff, emissive: 0x4a6a80, roughness: 0.3, opacity: 0.45 },  // air
+].map((e) => new THREE.MeshStandardMaterial({ ...e, transparent: e.opacity < 1, flatShading: true }));
+const box = new THREE.BoxGeometry(2, 2, 2);
+const edges = new THREE.EdgesGeometry(box);
+const edgeMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.25 });
 const group = new THREE.Group();
 for (let i = 0; i < 12; i++) {
-  const m = new THREE.Mesh(
-    new THREE.BoxGeometry(2, 2, 2),
-    new THREE.MeshBasicMaterial({
-      color: 0x6ea8fe,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.25,
-    })
-  );
+  const m = new THREE.Mesh(box, elements[i % 4]);
+  m.add(new THREE.LineSegments(edges, edgeMat));
   m.position.set(
     (Math.random() - 0.5) * 40,
     Math.random() * 8 + 2,
     -Math.random() * 60
   );
+  m.rotation.set(Math.random() * 3, Math.random() * 3, 0);
   group.add(m);
 }
 scene.add(group);
@@ -85,6 +88,10 @@ onScroll(); // run once on load so the initial position is correct
 // ---- render loop ----
 function animate() {
   requestAnimationFrame(animate);
+  group.children.forEach((m, i) => {
+    m.rotation.x += 0.002;
+    m.rotation.y += 0.003 + (i % 4) * 0.001;
+  });
   renderer.render(scene, camera);
 }
 animate();
@@ -135,6 +142,5 @@ function launch(page) {
   window.location.href = page;
 }
 launchBtn.addEventListener('click', () => launch('city.html'));
-document.getElementById('results-btn').addEventListener('click', () => launch('results.html'));
 
 console.log('3D grid rendered with scroll mapping + fade-in + form');
