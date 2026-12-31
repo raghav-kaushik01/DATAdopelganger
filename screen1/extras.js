@@ -80,7 +80,7 @@ export default function extras(app, THREE, ME) {
   });
   setInterval(() => {
     const s = app.crowd.stats;
-    stats.innerHTML = [['Shoppers', s.shoppers], ['Purchases', s.purchases], ['Revenue', '₹' + s.revenue.toLocaleString('en-IN')], ['Avg basket', '₹' + Math.round(s.revenue / (s.purchases || 1))]]
+    stats.innerHTML = [['Synthetic customers', '5,000'], ['Purchases', s.purchases], ['Revenue', '₹' + s.revenue.toLocaleString('en-IN')], ['Avg basket', '₹' + Math.round(s.revenue / (s.purchases || 1))]]
       .map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('');
   }, 500);
 
