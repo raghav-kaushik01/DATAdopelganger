@@ -1485,10 +1485,10 @@ function bagMat(color) {
 }
 
 const SEGMENTS = [
-  { name: 'Loyal Spenders', color: '#a78bfa' },
-  { name: 'Bargain Hunters', color: '#fb923c' },
-  { name: 'New Explorers', color: '#2dd4bf' },
-  { name: 'At-Risk Regulars', color: '#f472b6' },
+  { name: 'Standard Customers', color: '#a78bfa' },
+  { name: 'Potential Churners', color: '#fb923c' },
+  { name: 'Budget-Conscious', color: '#2dd4bf' },
+  { name: 'High-Spenders', color: '#f472b6' },
 ];
 const CITIES = ['Delhi', 'Mumbai', 'Pune', 'Bengaluru', 'Chennai', 'Jaipur', 'Kolkata', 'Hyderabad'];
 const PRICES = [99, 149, 199, 249, 299, 349, 399, 499, 599, 799];
@@ -2079,13 +2079,13 @@ class Bazaar {
     el.classList.remove('hidden');
     el.innerHTML = `
       <div class="si-id">${info.id}</div>
-      <div class="si-name">${info.city} shopper</div>
+      <div class="si-name">${info.city} Customer</div>
       <div class="si-row"><span>Age</span><b>${info.age}</b></div>
       <div class="si-row"><span>Segment</span><b style="color:${info.segmentColor}">${info.segment}</b></div>
-      <div class="si-row"><span>Spend</span><b>₹${info.spend.toLocaleString('en-IN')}</b></div>
-      <div class="si-row"><span>Churn risk</span><b>${(info.churn * 100).toFixed(1)}%</b></div>
-      <div class="si-row"><span>Fidelity</span><b>${(info.fidelity * 100).toFixed(0)}%</b></div>
-      <div class="si-row"><span>State</span><b>${info.state}</b></div>`;
+      <div class="si-row"><span>Total spend</span><b>₹${info.spend.toLocaleString('en-IN')}</b></div>
+      <div class="si-row"><span>Churn probability</span><b>${(info.churn * 100).toFixed(1)}%</b></div>
+      <div class="si-row"><span>Twin fidelity</span><b>${(info.fidelity * 100).toFixed(0)}%</b></div>
+      <div class="si-row"><span>Status</span><b>${info.state}</b></div><div class="si-row"><span>Illustrative profile, not model output</span></div>`;
     this.infoAnchor = { x: e.clientX, y: e.clientY };
   }
   hideShopperInfo() {
