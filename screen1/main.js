@@ -122,6 +122,13 @@ document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
 const launchBtn = document.getElementById('launch-btn');
 
 function launch(page) {
+  // every field must be filled and within its limits
+  for (const id of ['startup', 'product', 'category', 'tagline', 'price', 'discount', 'segment', 'marketing', 'retention', 'subscription']) {
+    const el = document.getElementById(id);
+    el.required = true;
+    el.setCustomValidity(el.value.trim() ? '' : 'Please fill in this field');
+    if (!el.reportValidity()) return;
+  }
   const data = {
     // identity / labels
     startup: document.getElementById('startup').value,
