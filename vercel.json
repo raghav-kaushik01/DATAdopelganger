@@ -1,0 +1,5 @@
+{
+  "framework": null,
+  "outputDirectory": "screen1",
+  "functions": { "api/results.py": { "maxDuration": 60, "includeFiles": "{server.py,stage-2/**,stage-4/**}" } }
+}
