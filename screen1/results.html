@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launch results</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+main{max-width:1040px;margin:0 auto;padding:28px 20px 48px;font-size:17px}
+nav{display:flex;justify-content:space-between;margin-bottom:32px}
+h1{font:700 34px var(--font-display);margin:0 0 4px}h2{font:700 20px var(--font-display);margin:36px 0 14px}
+.muted{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:22px}
+.box{background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:18px 20px}
+.box b{display:block;font:700 30px var(--font-display);margin:6px 0;color:var(--accent-2)}
+.box.small b{font-size:22px;color:var(--text)}
+.row{display:grid;grid-template-columns:200px 1fr 90px 110px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row span:nth-child(n+3){text-align:right}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:#566690}
+.target{color:var(--accent-2);font-weight:700}.target i{background:var(--accent)}
+@media(max-width:640px){.row{grid-template-columns:1fr 70px 90px}.bar{display:none}}
+table{width:100%;border-collapse:collapse}th,td{padding:10px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600}li{margin:8px 0}
+</style></head>
+<body><main>
+<nav><a class="nav-cta" href="index.html#launch">← Edit inputs</a><a class="nav-cta" href="city.html">Open the city →</a></nav>
+<div id="out">Running the simulation…</div></main>
+<script>
+const out = document.getElementById('out'), n = v => Number(v).toLocaleString('en-IN'), pc = v => (v * 100).toFixed(1) + '%';
+const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const box = (t, v, s, cls = '') => `<div class="box ${cls}">${t}<b>${v}</b><p class="muted">${s}</p></div>`;
+const run = async body => { const res = await fetch('/api/results', { method: 'POST', body: JSON.stringify(body) }); if (!res.ok) throw new Error((await res.json()).error); return res.json(); };
+const table = (head, rows) => `<div style="overflow-x:auto"><table><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(r => `<tr class="${r.on ? 'target' : ''}">${r.cells.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const change = (v, base) => base ? (v >= base ? '+' : '') + ((v / base - 1) * 100).toFixed(1) + '%' : '–';
+async function analyse(input, r) {
+  const el = document.createElement('section'); el.textContent = 'Comparing alternatives…'; out.appendChild(el);
+  try {
+    const price = Number(input.price) || 0, mk = Number(input.marketing) || 1, keep = Number(input.retention) || 0;
+    const prices = [];
+    for (const f of [0.5, 0.75, 1, 1.5, 2, 3]) prices.push({ f, x: f === 1 ? r : await run({ ...input, price: Math.round(price * f) }) });
+    const best = prices.reduce((a, b) => b.x.revenue > a.x.revenue ? b : a);
+    const marketing = [];
+    for (const v of [...new Set([1, 1.5, 2, 3, mk])].sort((a, b) => a - b)) marketing.push({ v, x: v === mk ? r : await run({ ...input, marketing: v }) });
+    const retention = [];
+    for (const v of [...new Set([0, 0.1, 0.2, 0.3, keep])].sort((a, b) => a - b)) retention.push({ v, x: v === keep ? r : await run({ ...input, retention: v }) });
+
+    const share = g => ({ buyers: g.buyers / (r.buyers || 1), people: g.customers / r.population });
+    const lead = [...r.segments].sort((a, b) => b.revenue - a.revenue)[0];
+    const keen = [...r.segments].sort((a, b) => b.rate - a.rate)[0];
+    const target = r.segments.find(g => g.target);
+    const notes = [
+      `<b>${esc(lead.name)}</b> brings the most revenue: ${pc(lead.revenue / (r.revenue || 1))} of the total.`,
+      `<b>${esc(keen.name)}</b> is the most likely to try it, at ${pc(keen.rate)} against ${pc(r.rate)} overall.`,
+      target && `Your target segment is ${pc(share(target).people)} of customers and ${pc(share(target).buyers)} of buyers.`,
+      best.f === 3 ? 'Revenue was still rising at the highest price tested (3× yours), so this does not identify a best price.' : best.f === 1 ? 'Your price gives the highest revenue of the prices tested.' : `Of the prices tested, ₹${n(best.x.price)} gives the most revenue (${change(best.x.revenue, r.revenue)}), with ${n(best.x.buyers)} buyers.`
+    ].filter(Boolean);
+
+    el.innerHTML = `<h2>Key findings</h2><ul>${notes.map(t => `<li>${t}</li>`).join('')}</ul>
+      <h2>Price sensitivity</h2>${table(['Price', 'Buyers', 'Try rate', 'Revenue', 'vs yours'], prices.map(p => ({ on: p.f === 1, cells: ['₹' + n(p.x.price), n(p.x.buyers), pc(p.x.rate), '₹' + n(p.x.revenue), change(p.x.revenue, r.revenue)] })))}
+      <h2>Marketing multiplier</h2>${table(['Multiplier', 'Buyers', 'Revenue', 'vs yours'], marketing.map(m => ({ on: m.v === mk, cells: [m.v + '×', n(m.x.buyers), '₹' + n(m.x.revenue), change(m.x.revenue, r.revenue)] })))}
+      ${r.churn ? `<h2>Retention strength (target segment)</h2>${table(['Strength', 'Overall churn', 'Customers saved'], retention.map(k => ({ on: k.v === keep, cells: [k.v, pc(k.x.churn.expected_churn_rate_new), n(k.x.churn.customers_saved_estimate)] })))}` : ''}
+      <h2>How to read this</h2><p class="muted">The highlighted row is your input. Price and marketing responses come from the assumed adoption rule in server.py, so they show direction, not proof of the best price. No costs are included, so revenue is not profit.</p>`;
+  } catch (e) { el.textContent = 'Could not compare alternatives: ' + e.message; }
+}
+(async () => {
+  const data = localStorage.getItem('launchData');
+  if (!data) { out.textContent = 'No launch yet. Fill in the form first.'; return; }
+  try {
+    const res = await fetch('/api/results', { method: 'POST', body: data }), r = await res.json();
+    if (!res.ok) throw new Error(r.error);
+    const c = r.churn, d = r.discount, s = r.subscription, m = r.marketing_lift, input = JSON.parse(data);
+    const top = Math.max(1, ...r.segments.map(g => g.buyers));
+    const extra = [
+      box('Marketing effect', (m.mean > 0 ? '+' : '') + m.mean + '%', Number(input.marketing) === 1 ? 'Raise the multiplier above 1 to test it' : `95% range ${m.ci95_low}% to ${m.ci95_high}%`, 'small'),
+      c && box('Churn', pc(c.expected_churn_rate_new), Number(input.retention) ? `from ${pc(c.expected_churn_rate_baseline)}, about ${n(c.customers_saved_estimate)} saved` : 'No retention offer set. Try a strength like 0.2', 'small'),
+      d && box('Discount on existing sales', (d.revenue_change_pct > 0 ? '+' : '') + d.revenue_change_pct + '%', `revenue change for current orders`, 'small'),
+      s && box('Subscription, 12 months', '₹' + n(s.subscription_12m_revenue), '5% monthly churn', 'small')
+    ].filter(Boolean).join('');
+    out.innerHTML = `<h1>${esc(r.product)}</h1><p class="muted">Tested on ${n(r.population)} synthetic customers</p>
+      <div class="grid">${box('Estimated buyers', n(r.buyers), `${pc(r.rate)} would try it`)}${box('Revenue if each buys once', '₹' + n(r.revenue), 'one purchase per buyer')}${box('Price tested', '₹' + n(r.price), 'after discount')}</div>
+      <h2>What else changes</h2><div class="grid">${extra}</div>
+      <h2>Buyers by segment</h2><div class="row muted"><span>Segment</span><span class="bar" style="background:none"></span><span>Buyers</span><span>Revenue</span></div>
+      ${[...r.segments].sort((a, b) => b.buyers - a.buyers).map(g => `<div class="row ${g.target ? 'target' : ''}"><span>${esc(g.name)}${g.target ? ' (target)' : ''}<br><small class="muted">${pc(g.rate)} of ${n(g.customers)}</small></span><span class="bar"><i style="width:${g.buyers / top * 100}%"></i></span><span>${n(g.buyers)}</span><span>₹${n(g.revenue)}</span></div>`).join('')}
+      <p class="muted" style="margin-top:20px">Model estimates. Buyer numbers assume at most 25% of customers would try a new product, so compare launches instead of treating these as forecasts.</p>`;
+    await analyse(input, r);
+  } catch (e) { out.textContent = 'Could not get results: ' + e.message + '. Start the site with: python server.py'; }
+})();
+</script></body></html>

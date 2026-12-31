@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DATA Doppelgänger — Synthetic Bazaar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="bg"></canvas>
+
+  <header id="nav">
+    <div class="nav-brand">◆ DATA DOPPELGANGER</div>
+    <a href="#launch" class="nav-cta">Open the Studio →</a>
+  </header>
+
+  <main id="content">
+    <!-- ============ HERO ============ -->
+    <section class="panel">
+      <span class="eyebrow" data-reveal>SYNTHETIC BAZAAR · LIVE 3D SIMULATION</span>
+      <h1 data-reveal>A Place to<br/>Experiment Together.</h1>
+      <p data-reveal>
+        Test pricing, churn and campaigns on a synthetic twin of your customers,
+        in a vibrant 3D city built entirely from data. No real customers required.
+      </p>
+      <div class="hero-flow" aria-label="Pipeline">
+        <div><b>Real CSV</b>learned, column by column</div><div><b>5,000 twins</b>synthetic customers</div>
+        <div><b>Your product</b>priced and launched</div><div><b>Results</b>buyers, revenue, churn</div>
+      </div>
+      <div class="hero-cta" data-reveal>
+        <a href="#launch" class="btn primary">Try it with your data</a>
+        <a href="#stages" class="btn ghost">How it works</a>
+      </div>
+    </section>
+
+    <!-- ============ FOUR STAGES ============ -->
+    <section class="panel" id="stages">
+      <span class="eyebrow" data-reveal>HOW IT WORKS</span>
+      <h1 data-reveal>Four stages, one pipeline</h1>
+      <p data-reveal>
+        Each stage is decoupled — run and test it on its own. Together they take
+        you from a raw CSV to a living 3D city and a business dashboard.
+      </p>
+
+      <div class="stages" data-reveal>
+        <div class="stage-card">
+          <div class="stage-num">01</div>
+          <h3>Understand</h3>
+          <p class="stage-sub">Stage 1 · Data Intelligence Engine</p>
+          <p class="stage-desc">
+            Drop in any CSV. The engine ingests it and learns everything there is
+            to know: column types, quality issues, statistics, distributions and relationships.
+          </p>
+          <div class="tags">
+            <span>ingestion</span><span>classification</span><span>quality</span>
+            <span>statistics</span><span>distributions</span><span>relationships</span>
+          </div>
+          <code>$ cd stage-1 && python main.py</code>
+        </div>
+
+        <div class="stage-card">
+          <div class="stage-num">02</div>
+          <h3>Generate</h3>
+          <p class="stage-sub">Stage 2 · Synthetic Population Engine</p>
+          <p class="stage-desc">
+            Learns each column's distribution plus a Gaussian-copula dependency
+            network, then mints artificial people that mimic the real population —
+            conditionally, e.g. "age 20–30 AND city = Delhi".
+          </p>
+          <div class="tags">
+            <span>learner</span><span>dependencies</span><span>generator</span>
+            <span>conditional</span><span>exporter</span>
+          </div>
+          <code>$ cd stage-2 && python scripts/run_pipeline.py</code>
+        </div>
+
+        <div class="stage-card">
+          <div class="stage-num">03</div>
+          <h3>Validate</h3>
+          <p class="stage-sub">Stage 3 · Evaluation &amp; Trust Engine</p>
+          <p class="stage-desc">
+            Eight checks — fidelity, KS/TVD distributions, correlations, ML utility,
+            privacy, fairness — rolled into one weighted trust score and a
+            human-readable trust_report.txt.
+          </p>
+          <div class="tags">
+            <span>fidelity</span><span>KS / TVD</span><span>correlations</span>
+            <span>ML utility</span><span>privacy</span><span>fairness</span>
+          </div>
+          <code>$ cd stage-3 && python test_stage3.py</code>
+        </div>
+
+        <div class="stage-card">
+          <div class="stage-num">04</div>
+          <h3>Simulate</h3>
+          <p class="stage-sub">Stage 4 · Business Simulation</p>
+          <p class="stage-desc">
+            Runs your business on the synthetic population: segmentation, pricing &amp;
+            promotions, churn &amp; retention, Monte Carlo what-ifs — ending in one
+            BI dashboard (dashboard_report.json).
+          </p>
+          <div class="tags">
+            <span>segmentation</span><span>pricing</span><span>churn &amp; retention</span>
+            <span>what-if scenarios</span><span>BI dashboard</span>
+          </div>
+          <code>$ cd stage-4 && python scripts/run_stage4.py</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BENEFITS ============ -->
+    <section class="panel">
+      <span class="eyebrow" data-reveal>BENEFITS</span>
+      <h1 data-reveal>Why teams love a doppelgänger</h1>
+      <p data-reveal>
+        Everything the project actually ships — no fluff, just the four stages
+        and what they buy you.
+      </p>
+
+      <div class="benefits" data-reveal>
+        <div class="benefit">
+          <div class="benefit-icon">🔒</div>
+          <h3>Privacy by design</h3>
+          <p>The bundled samples are not real customers. Your data stays in your browser — never uploaded.</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">⚡</div>
+          <h3>CPU-only, zero infra</h3>
+          <p>No GPU, no cloud bills. Python 3.10+ on Windows, macOS or Linux and the whole pipeline runs.</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">✓</div>
+          <h3>68 automated tests</h3>
+          <p>Stage 2 ships a 41-test pytest suite and Stage 4 ships 27 more — verified end-to-end, not vibes.</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">📊</div>
+          <h3>Faithful statistics</h3>
+          <p>Means, medians, distributions and correlations are preserved, so decisions transfer back to reality.</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">🎯</div>
+          <h3>Conditional cohorts</h3>
+          <p>Generate exact slices on demand — like "age 20–30 AND city = Delhi" — and stress-test that subgroup.</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">📄</div>
+          <h3>Reports you can ship</h3>
+          <p>trust_report.txt for the data team, dashboard_report.json for the business — written on every run.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="panel stats-panel">
+      <div class="stats" data-reveal>
+        <div class="stat"><b>4</b><span>decoupled stages</span></div>
+        <div class="stat"><b>68</b><span>automated tests</span></div>
+        <div class="stat"><b>5,000</b><span>synthetic customers</span></div>
+        <div class="stat"><b>21</b><span>columns in population</span></div>
+        <div class="stat"><b>8</b><span>trust dimensions</span></div>
+        <div class="stat"><b>0</b><span>GPUs required</span></div>
+      </div>
+    </section>
+
+    <!-- ============ RUN IT ============ -->
+    <section class="panel">
+      <span class="eyebrow" data-reveal>RUN IT</span>
+      <h1 data-reveal>From clone to dashboard in minutes</h1>
+
+      <div class="run-steps" data-reveal>
+        <div class="run-step">
+          <div class="step-no">1</div>
+          <p>Clone the repo and install the single requirements file (Python 3.10+, CPU only).</p>
+        </div>
+        <div class="run-step">
+          <div class="step-no">2</div>
+          <p>Run Stage 1 to profile your CSV, Stage 2 to grow the synthetic population.</p>
+        </div>
+        <div class="run-step">
+          <div class="step-no">3</div>
+          <p>Gate it with Stage 3's trust score, then let Stage 4 simulate the business.</p>
+        </div>
+        <div class="run-step">
+          <div class="step-no">4</div>
+          <p>Stages are decoupled — run them independently, or all in sequence.</p>
+        </div>
+      </div>
+
+      <div class="terminal" data-reveal>
+        <div class="terminal-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+        <pre><code>$ git clone https://github.com/raghav-kaushik01/DATAdopelganger.git
+$ cd DATAdopelganger
+$ python -m venv venv &amp;&amp; source venv/bin/activate   # Windows: .\venv\Scripts\Activate.ps1
+$ pip install -r requirements/requirements.txt
+$ cd stage-4-business-simulation &amp;&amp; python scripts/run_stage4.py</code></pre>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h1 data-reveal>Questions you can test</h1>
+      <div class="benefits" data-reveal>
+        <div class="benefit"><h3>Is the price right?</h3><p>Change price and discount, then compare estimated buyers and revenue.</p></div>
+        <div class="benefit"><h3>Who will try it?</h3><p>See the result split across customer segments.</p></div>
+        <div class="benefit"><h3>Can we keep them?</h3><p>Set a retention strength and watch expected churn move.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ LAUNCH FORM ============ -->
+    <section class="panel" id="launch">
+      <span class="eyebrow" data-reveal>03 — LAUNCH</span>
+      <h1 data-reveal>Enter the product</h1>
+      <p data-reveal>
+        Fill in the details to launch a product into the 3D city. Each parameter
+        drives a different part of the simulation — so every launch is distinct.
+      </p>
+
+      <div class="form" data-reveal>
+        <div class="form-grid">
+          <div class="field">
+            <label for="startup">Startup Name</label>
+            <input id="startup" type="text" placeholder="e.g. Aurora Labs" />
+          </div>
+          <div class="field">
+            <label for="product">Product Name</label>
+            <input id="product" type="text" placeholder="e.g. Aurora Pay" />
+          </div>
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category">
+              <option>FinTech</option>
+              <option>SaaS</option>
+              <option>EdTech</option>
+              <option>Hardware</option>
+              <option>AgriTech</option>
+              <option>HealthTech</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tagline">Tagline</label>
+            <input id="tagline" type="text" placeholder="Short one-liner" />
+          </div>
+          <div class="field">
+            <label for="price">Price (₹)</label>
+            <input id="price" type="number" value="299" />
+          </div>
+          <div class="field">
+            <label for="discount">Discount (%)</label>
+            <input id="discount" type="number" value="0" min="0" max="100" />
+          </div>
+          <div class="field">
+            <label for="segment">Target Segment</label>
+            <select id="segment">
+              <option>Potential Churners</option>
+              <option>High-Spenders</option>
+              <option>Frequent Buyers</option>
+              <option>Standard Customers</option>
+              <option>Budget-Conscious</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="marketing">Marketing Multiplier</label>
+            <input id="marketing" type="number" value="1" min="0.5" max="5" step="0.1" />
+          </div>
+          <div class="field">
+            <label for="retention">Retention Strength</label>
+            <input id="retention" type="number" value="0" min="0" max="1" step="0.05" />
+          </div>
+          <div class="field">
+            <label for="subscription">Subscription Price (₹)</label>
+            <input id="subscription" type="number" value="0" min="0" />
+          </div>
+        </div>
+        <button id="launch-btn" class="btn primary">Launch →</button>
+        <button id="results-btn" class="btn ghost">Show results</button>
+      </div>
+    </section>
+    <footer class="foot">DATA Doppelgänger · <a href="https://github.com/raghav-kaushik01/DATAdopelganger">GitHub</a></footer>
+  </main>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"
+    }
+  }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
